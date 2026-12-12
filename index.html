@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saddlebag</title>
+<meta name="claude:search" content="Home site for Saddlebag, formerly DND Char Builder: a free character builder for D&amp;D 5e (2014 and 2024 rules) and the Vagabond RPG that runs on your own computer. Pages for downloads, guides, built-in content and your own books, the update log, help and ideas, set on dark leather red with brass accents, like the home site of a desktop character builder such as Aurora.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f4ef,#151110);--panel:light-dark(#ffffff,#211a18);--ink:light-dark(#1d1614,#efe8e2);--muted:light-dark(#62554f,#b3a59d);
+--rule:light-dark(#e2d9d0,#3a2e2a);--hide:#5b1d1a;--hide2:#3f1311;--brass:#e0ad4c;--brass-ink:#2a1a06;--link:light-dark(#8a2d22,#f0bb5c);
+--disp:"Grenze Gotisch","Palatino Linotype",Georgia,serif;--body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px;border-radius:4px}
+h1,h2{font-family:var(--disp);font-weight:800;line-height:1.05;margin:0;letter-spacing:.01em;text-wrap:balance}
+h3{font-size:1.08rem;margin:0 0 4px}
+p{margin:0 0 12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:color-mix(in srgb,var(--brass) 18%,transparent);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+
+/* top bar */
+header{position:sticky;top:0;z-index:5;background:var(--hide2);color:#f6e9dc;border-bottom:1px solid #6b2a24}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:62px;flex-wrap:wrap;padding-block:6px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--disp);font-size:1.7rem;font-weight:800}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{color:#ecd9c6;text-decoration:none;padding:9px 12px;border-radius:8px;font-size:.96rem;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{background:#ffffff14}
+nav a[aria-current=page]{background:var(--brass);color:var(--brass-ink);font-weight:700}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:10px;border:2px solid var(--brass);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;background:transparent;color:inherit}
+.btn.gold{background:var(--brass);color:var(--brass-ink)}
+.btn:hover{filter:brightness(1.08)}
+
+/* hero */
+.hero{background:radial-gradient(120% 90% at 80% 10%,#7a2a23 0,var(--hide) 45%,var(--hide2) 100%);color:#f8ece0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center;padding-block:56px 64px}
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);color:#fff}
+.hero .lede{font-size:1.15rem;color:#ecd8c6;max-width:34em;margin-top:18px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero .ver{margin-top:18px;font-size:.92rem;color:#d8bfa9}
+.stage{position:relative;padding-bottom:8%}
+.stage .pc img{display:block;width:100%;border-radius:12px;border:6px solid #2a0d0b;box-shadow:0 30px 60px -30px #000}
+.stage .ph{position:absolute;right:-2%;bottom:0;width:24%}
+.stage .ph img{display:block;width:100%;border-radius:18px;border:5px solid #1b0807;box-shadow:0 20px 40px -18px #000}
+.facts{background:var(--hide2);color:#ecd8c6;border-top:1px solid #6b2a24}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-block:22px}
+.facts b{display:block;color:var(--brass);font-size:1.05rem}
+
+section{padding-block:56px}
+section+section{border-top:1px solid var(--rule)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap;margin-bottom:28px}
+.head h2{font-size:clamp(2.1rem,4.4vw,3.1rem)}
+.head p{color:var(--muted);max-width:36em;margin:0}
+.page-title{background:var(--hide);color:#fff}
+.page-title .wrap{padding-block:40px 36px}
+.page-title h1{font-size:clamp(2.4rem,5vw,3.6rem)}
+.page-title p{color:#ecd8c6;max-width:44em;margin:10px 0 0;font-size:1.08rem}
+
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 36px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
+.feat{border-left:4px solid var(--brass);padding-left:14px}
+.feat p,.muted{color:var(--muted);font-size:.97rem}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:22px}
+.card h3{font-family:var(--disp);font-size:1.7rem;font-weight:600;margin-bottom:2px}
+
+.shots{display:grid;gap:48px}
+.shot{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:16px 28px;align-items:start}
+.shot .t{grid-column:1/-1}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:12px;background:var(--panel)}
+.shot .ph img{border-radius:20px}
+
+ol.steps{list-style:none;margin:14px 0 0;padding:0;counter-reset:s;display:grid;gap:12px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px}
+ol.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--brass);color:var(--brass-ink);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.os-pick{outline:3px solid var(--brass);outline-offset:-1px}
+.os-pick .tag{display:inline-block;background:var(--brass);color:var(--brass-ink);font-size:.8rem;font-weight:700;padding:2px 9px;border-radius:99px;margin-left:6px;vertical-align:middle;font-family:var(--body)}
+.dl-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+/* guides */
+.guide-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:start}
+.toc{position:sticky;top:84px;display:grid;gap:2px}
+.toc a{text-decoration:none;color:var(--muted);padding:8px 12px;border-radius:8px;min-height:40px;display:flex;align-items:center}
+.toc a:hover{color:var(--ink);background:var(--panel)}
+.guide{padding:0 0 40px;margin-bottom:40px;border-bottom:1px solid var(--rule)}
+.guide:last-child{border-bottom:0}
+.guide h2{font-size:2.2rem;margin-bottom:12px}
+.guide ul{padding-left:1.2em;margin:8px 0 12px}
+.guide li+li{margin-top:5px}
+.note{background:color-mix(in srgb,var(--brass) 14%,var(--panel));border-radius:10px;padding:12px 16px;font-size:.96rem}
+
+/* updates */
+.upd{display:grid;grid-template-columns:170px minmax(0,1fr);gap:8px 28px;padding:24px 0;border-top:1px solid var(--rule)}
+.upd:first-child{border-top:0;padding-top:0}
+.upd time{color:var(--muted);font-size:.95rem}
+.upd .vid{display:block;font-size:.82rem;color:var(--muted)}
+.upd.latest time{color:var(--link);font-weight:700}
+.upd h3{font-size:1.25rem}
+.upd ul{margin:6px 0 0;padding-left:1.15em;color:var(--muted)}
+.upd li+li{margin-top:4px}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--brass);color:var(--brass-ink);margin-left:8px;vertical-align:middle}
+
+/* help */
+details{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:0 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:44px;list-style-position:outside}
+details>div{padding:0 0 16px;color:var(--muted)}
+details ul{margin:6px 0;padding-left:1.15em}
+
+.idea{background:var(--hide);color:#f6e9dc;border-radius:16px;padding:34px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.idea h2{font-size:2.3rem;color:#fff}
+.idea p{color:#ecd8c6;max-width:56ch;margin:8px 0 0}
+
+footer{background:var(--hide2);color:#cdb7a4;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px 30px;flex-wrap:wrap;padding-block:28px 40px}
+footer a{color:#f0c46e}
+[hidden]{display:none!important}
+
+@media(max-width:900px){
+ .hero .wrap{grid-template-columns:1fr}
+ .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .guide-layout{grid-template-columns:1fr}
+ .toc{position:static;display:flex;flex-wrap:wrap;gap:6px}
+ .toc a{background:var(--panel);border:1px solid var(--rule)}
+}
+@media(max-width:600px){
+ .wrap{padding:0 16px}
+ nav{margin-left:0}
+ .grid3,.grid2,.shot{grid-template-columns:1fr}
+ .shot .ph{width:min(70%,260px);margin:0 auto}
+ .upd{grid-template-columns:1fr}
+ .brand{font-size:1.5rem}
+}
+@media(prefers-reduced-motion:no-preference){.view{animation:fade .25s ease-out}@keyframes fade{from{opacity:.3}}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="Saddlebag home">
+      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 13h24l-2 20a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3z" fill="#e0ad4c"/><path d="M8 13c0-5 5-8 12-8s12 3 12 8v7H8z" fill="#b47a26"/><path d="M17 20h6v7h-6z" fill="#2a1a06"/><circle cx="20" cy="23.5" r="1.6" fill="#e0ad4c"/></svg>
+      Saddlebag
+    </a>
+    <nav id="nav" aria-label="Pages"></nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HOME -->
+<div class="view" data-view="home">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Build the hero.<br>Roll at the table.</h1>
+        <p class="lede">Saddlebag is a free character builder for D&amp;D 5e, with both the 2014 and 2024 rules, and for the Vagabond RPG. It works out the whole sheet for you, then you play from it and send your rolls to your group's Discord.</p>
+        <div class="ctas">
+          <a class="btn gold" href="#get" id="hero-dl">Download Saddlebag</a>
+          <a class="btn" href="#guides">Read the guides</a>
+        </div>
+        <p class="ver" id="hero-ver"></p>
+      </div>
+      <div class="stage">
+        <div class="pc"><img src="shots/builder-desktop.webp" width="1920" height="1200" alt="The Build tab on a computer: steps on the left, the Species step in the middle and the live sheet on the right"></div>
+        <div class="ph"><img src="shots/play-mobile.webp" width="780" height="1688" alt="The Play tab on a phone, with hit points, AC and the dice panel"></div>
+      </div>
+    </div>
+  </div>
+  <div class="facts"><div class="wrap">
+    <div><b>Windows, Mac and Linux</b>Free. Unzip and start it.</div>
+    <div><b>No account</b>Your characters stay on your computer.</div>
+    <div><b>2014 and 2024 rules</b>Plus the Vagabond RPG.</div>
+    <div><b>Plays where you play</b>Discord, Foundry, Roll20 and Owlbear.</div>
+  </div></div>
+
+  <section><div class="wrap">
+    <div class="head"><h2>What it does</h2><p>It's a small app on your computer that opens in your web browser.</p></div>
+    <div class="grid3" id="features"></div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="head"><h2>See it</h2><p>Screenshots from the app with a sample Fighter 3, on a computer and on a phone.</p></div>
+    <div class="shots">
+      <article class="shot">
+        <div class="t"><h3>Build a character step by step</h3><p class="muted">Pick a species, class, background and scores. The sheet on the right updates as you go and tells you what's still missing.</p></div>
+        <img src="shots/builder-desktop.webp" width="1920" height="1200" loading="lazy" alt="The Build tab on a computer">
+        <div class="ph"><img src="shots/builder-mobile.webp" width="780" height="1688" loading="lazy" alt="The Build tab on a phone"></div>
+      </article>
+      <article class="shot">
+        <div class="t"><h3>Play from the same sheet</h3><p class="muted">Hit points, AC and conditions stay on top. On your turn lists what you can do, and you tap any number to roll it.</p></div>
+        <img src="shots/play-desktop.webp" width="1920" height="1200" loading="lazy" alt="The Play tab on a computer in the Combat focus layout">
+        <div class="ph"><img src="shots/play-mobile.webp" width="780" height="1688" loading="lazy" alt="The Play tab on a phone"></div>
+      </article>
+      <article class="shot">
+        <div class="t"><h3>Level up</h3><p class="muted">Choose the class that gets the level, take the average or roll for hit points, and pick an improvement. The app shows what changes.</p></div>
+        <img src="shots/levelup-desktop.webp" width="1920" height="1200" loading="lazy" alt="The Level up window on a computer, Fighter 3 to 4">
+        <div class="ph"><img src="shots/levelup-mobile.webp" width="780" height="1110" loading="lazy" alt="The Level up window on a phone"></div>
+      </article>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="head"><h2>Latest update</h2><p><a href="#updates">See every update</a></p></div>
+    <div id="home-latest"></div>
+  </div></section>
+</div>
+
+<!-- GET IT -->
+<div class="view" data-view="get" hidden>
+  <div class="page-title"><div class="wrap"><h1>Download</h1><p id="get-ver"></p></div></div>
+  <section><div class="wrap">
+    <div class="grid3" id="platforms"></div>
+    <p class="muted" style="margin-top:20px">The downloads are files in a shared Google Drive folder. No Google account is needed: on the Drive page, use the download arrow at the top right. <a href="https://drive.google.com/drive/folders/1ADic18ytWp-bcaDRlpms6XpRJBDoQ42h" target="_blank" rel="noopener noreferrer">Open the downloads folder</a></p>
+  </div></section>
+  <section><div class="wrap">
+    <div class="head"><h2>Add-ons</h2><p>Free extras that bring your characters to the table you play at.</p></div>
+    <div class="grid2">
+      <div class="card"><h3>Foundry VTT module</h3><p class="muted">Bring characters into Foundry with the same numbers the app shows. One module for D&amp;D 5e, one for Vagabond.</p><div class="dl-row"><a class="btn gold" data-dl="foundry" href="#" target="_blank" rel="noopener noreferrer">Download the module</a><a class="btn" href="#guides-foundry">How to set it up</a></div></div>
+      <div class="card"><h3>Browser extension</h3><p class="muted">Sends the app's rolls into Roll20, Foundry or Owlbear Rodeo. For Chrome or Edge.</p><div class="dl-row"><a class="btn gold" data-dl="ext" href="#" target="_blank" rel="noopener noreferrer">Download the extension</a><a class="btn" href="#guides-vtt">How to set it up</a></div></div>
+    </div>
+  </div></section>
+  <section><div class="wrap">
+    <div class="grid2">
+      <div><h3>Where your characters are saved</h3><p class="muted">Not in the app's folder, so a new version can replace the old folder and your characters stay.</p>
+        <ul class="muted"><li>Windows: <code>%APPDATA%\DND Char Builder</code></li><li>Mac: <code>~/Library/Application Support/DND Char Builder</code></li><li>Linux: <code>~/.local/share/DND Char Builder</code></li></ul></div>
+      <div><h3>Updating</h3><p class="muted">Download the new zip and replace your old copy (on Windows, the whole folder). Coming from DND Char Builder? Your characters carry over by themselves, and you can delete the old folder once Saddlebag works.</p></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- GUIDES -->
+<div class="view" data-view="guides" hidden>
+  <div class="page-title"><div class="wrap"><h1>Guides</h1><p>How to get the most out of Saddlebag, from your first character to rolling in Foundry.</p></div></div>
+  <section><div class="wrap guide-layout">
+    <nav class="toc" id="toc" aria-label="Guides"></nav>
+    <div id="guide-body"></div>
+  </div></section>
+</div>
+
+<!-- CONTENT -->
+<div class="view" data-view="content" hidden>
+  <div class="page-title"><div class="wrap"><h1>Content</h1><p>Where Saddlebag's rules come from, and how to add your own books, homebrew and third-party material.</p></div></div>
+  <section><div class="wrap">
+    <div class="grid3" id="sources"></div>
+  </div></section>
+  <section><div class="wrap">
+    <div class="head"><h2>Add your own books</h2><p>Your PDFs stay on your computer. Saddlebag reads them so their options show up in the builder.</p></div>
+    <div class="grid2">
+      <div>
+        <ol class="steps">
+          <li><div>Open <b>Your PDFs</b> and add a PDF of a book you own, or a third-party or homebrew PDF.</div></li>
+          <li><div>Check the <b>Rules</b> column. The app guesses 2014 or 2024 from the title, and you can change it so the book adds to the right characters.</div></li>
+          <li><div>Click <b>Read the whole book</b>. Saddlebag pulls out spells, items, subclasses, species, feats and backgrounds.</div></li>
+          <li><div>Search the Library. Your books' text shows up alongside everything else.</div></li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>With or without AI</h3>
+        <p class="muted">Reading a book or a picture can use AI. With your own Anthropic key, the pages you choose go to Anthropic. Without a key nothing is sent: the app gives you the prompt, you paste it into any AI chat (Claude, ChatGPT or Gemini) and paste the answer back.</p>
+        <p class="muted" style="margin:0">The same goes for <b>Start from an idea</b>, which drafts a whole character from a concept like "grumpy dwarf blacksmith".</p>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<!-- UPDATES -->
+<div class="view" data-view="updates" hidden>
+  <div class="page-title"><div class="wrap"><h1>Updates</h1><p>Every release, newest first. Put the version ID in the form when you report a bug, so the fix goes to the right version.</p></div></div>
+  <section><div class="wrap"><div id="update-list"></div></div></section>
+</div>
+
+<!-- HELP -->
+<div class="view" data-view="help" hidden>
+  <div class="page-title"><div class="wrap"><h1>Help</h1><p>Answers to the questions that come up most.</p></div></div>
+  <section><div class="wrap" id="faq"></div></section>
+  <section><div class="wrap">
+    <div class="idea">
+      <div><h2>Got an idea, or found a bug?</h2><p>A feature you want, a race or class that isn't working right, something for the Discord bot? Send it in. Every suggestion gets read, and your name is optional. For a bug, the app's Report button fills in your version ID for you.</p></div>
+      <a class="btn gold" href="https://docs.google.com/forms/d/e/1FAIpQLSf7caxgy3DXhiHCssal8yJD9GAnnjl0Mge1OzvbLRbIHUmI-A/viewform" target="_blank" rel="noopener noreferrer">Send a suggestion</a>
+    </div>
+  </div></section>
+</div>
+
+</main>
+
+<footer><div class="wrap">
+  <div>Saddlebag (formerly DND Char Builder) is a free, fan-made tool for D&amp;D 5e and the Vagabond RPG. It is not made by or affiliated with Wizards of the Coast.</div>
+  <div><a href="#get">Download</a> · <a href="#updates">Updates</a> · <a href="#help">Help</a></div>
+</div></footer>
+
+<script>
+{
+const DRIVE = "https://drive.google.com/drive/folders/1ADic18ytWp-bcaDRlpms6XpRJBDoQ42h";
+const DISCORD_BOT = "https://discord.com/oauth2/authorize?client_id=1562141205092110406&permissions=536890368&scope=bot+applications.commands";
+
+/* The newest release's files. On a new release, change this block and add the notes to UPDATES. */
+const LATEST = {
+  name: "Dec 11 update", version: "2026.12.11.1", date: "2026-12-11",
+  windows: "https://drive.google.com/file/d/1K2DPX0jBHjXumy2ljXpf8yWpXogyoqbk/view?usp=drivesdk",
+  mac: "https://drive.google.com/file/d/1UMwkdXaJhJrLAuv21DRXBj1oOMjmYIuq/view?usp=drivesdk",
+  linux: "https://drive.google.com/file/d/1XAaNlNgWhsz-AE54M1eSV0GzJRk8XiTd/view?usp=drivesdk",
+  ext: "https://drive.google.com/file/d/1BLvoO7MDBvflL1hEbmGpKpZEy3E7jM7G/view?usp=drivesdk",
+  foundry: "https://drive.google.com/file/d/1aKSS1-EiWmgo83uvSxZUK8Nghv8nEoCL/view?usp=drivesdk"
+};
+
+const PAGES = [["home","Home"],["get","Download"],["guides","Guides"],["content","Content"],["updates","Updates"],["help","Help"]];
+
+const FEATURES = [
+ ["Rules math done for you","Ability scores, proficiency, saves, skills, AC, HP and spell slots, multiclassing included, for the 2014 or the 2024 rules."],
+ ["Class options and feats","Fighting styles, invocations, metamagic, maneuvers and feats, with prerequisites checked and the picks they grant offered right away."],
+ ["Play tab","Click to roll attacks, saves and spells. HP, AC, conditions, cover and concentration stay pinned at the top and change your rolls."],
+ ["Level up and Level plan","See exactly what a new level brings, plan levels ahead, and undo a level-up if you change your mind."],
+ ["Companions and Wild Shape","Familiars, beast companions, steeds, summons and Wild Shape forms with their own stat blocks and rollable attacks."],
+ ["Your own books","Add PDFs you own and Saddlebag pulls out their spells, items, subclasses, species, feats and backgrounds."],
+ ["Start from an idea","Describe a concept and get a drafted character and backstory, with your own AI key or by pasting prompts into any AI chat."],
+ ["Discord rolls","Link a sheet and your rolls land in your group's roll channel. The bot also runs initiative and shows the party's HP."],
+ ["Foundry, Roll20 and Owlbear","Export characters to Foundry VTT, or send the app's rolls into Roll20, Foundry or Owlbear Rodeo with the browser extension."],
+ ["Phones at the table","Open your sheet on a phone over Wi-Fi with a QR code, or take an offline copy on Android."],
+ ["Notes and printable sheets","Session notes, people, places and loot for each character. Export a clean PDF sheet or fill in an official one."],
+ ["Vagabond heroes","Switch to the Vagabond RPG at the top of the app: Ancestry, Class, Perks, Spells, Mana, Luck, Downtime and crafting."]
+];
+
+const PLATFORMS = [
+ {os:"windows",name:"Windows",req:"Windows 10 or 11. Nothing else to install.",steps:[
+  "Unzip the Windows zip anywhere. It makes a <code>Saddlebag</code> folder; keep the <code>_internal</code> folder next to the exe.",
+  "Double-click <code>Saddlebag.exe</code>. The app opens in your browser and its icon appears in the system tray by the clock.",
+  "If Windows says \"Windows protected your PC\", click <b>More info</b>, then <b>Run anyway</b>.",
+  "To stop it, right-click the tray icon and choose <b>Quit Saddlebag</b>."]},
+ {os:"mac",name:"Mac",req:"macOS. Needs internet the first time it starts.",steps:[
+  "Unzip the Mac zip and drag <code>Saddlebag</code> into Applications.",
+  "Double-click it. If macOS says it can't be opened, go to <b>System Settings › Privacy &amp; Security</b>, click <b>Open Anyway</b>, then open it again.",
+  "The first start takes a minute or two to set up. After that it opens in a few seconds.",
+  "It runs in the background. To stop it, click <b>Quit</b> at the top right of the app."]},
+ {os:"linux",name:"Linux",req:"64-bit desktop Linux such as Ubuntu, Mint or Fedora. Needs internet the first time.",steps:[
+  "Unzip the Linux zip.",
+  "Right-click <code>Start Saddlebag.sh</code> and choose <b>Run as a Program</b>, or run <code>./\"Start Saddlebag.sh\"</code> in a terminal there.",
+  "The first start takes a minute or two to set up. No sudo needed.",
+  "To stop it, click <b>Quit</b> at the top right of the app."]}
+];
+
+const GUIDES = [
+ {id:"start",t:"Your first character",h:`
+  <ol class="steps">
+   <li><div>Start Saddlebag. Pick <b>D&amp;D 5e</b> or <b>Vagabond</b> at the top of the app.</div></li>
+   <li><div>Click <b>New character</b>. On the Basics step, choose <b>2014 rules</b> or <b>2024 rules</b>. The two never mix on one character.</div></li>
+   <li><div>Work down the steps: species, class, background, ability scores, equipment and spells. The sheet on the right shows what's still missing.</div></li>
+   <li><div>Open the <b>Play</b> tab to use the sheet at the table, or <b>Sheet</b> to export a PDF.</div></li>
+  </ol>
+  <p class="note" style="margin-top:16px">Short on ideas? <b>Start from an idea</b> drafts a whole character from a concept and a level.</p>`},
+ {id:"play",t:"Playing a session",h:`
+  <ul>
+   <li>Tap any number to roll it. Each weapon's Attack window has switches for extra damage like Sneak Attack or Hex.</li>
+   <li>Conditions, exhaustion and cover change your rolls and AC automatically, and the roll says why.</li>
+   <li>Casting a concentration spell marks it. Taking damage asks for the Constitution save at the right DC.</li>
+   <li><b>Short rest</b> and <b>Long rest</b> show what comes back before you finish the rest.</li>
+   <li>Class resources like Rage, Ki and Channel Divinity are tracked with the right number of uses for your level.</li>
+  </ul>`},
+ {id:"levelup",t:"Levelling up",h:`
+  <p>Click <b>Level up</b> at the top of the character. Pick the class that gets the level, take the average or roll hit points, and look over the new features, slots and choices before you apply them.</p>
+  <p>A reminder stays at the top until you've opened every step the level touched. <b>Undo</b> brings back the character as it was, and the last five level-ups are kept. The <b>Level plan</b> lets you plan ahead and fills in each level for you.</p>`},
+ {id:"discord",t:"Rolls in Discord",h:`
+  <p>First, someone who manages your server adds the roll bot and picks the channel with <code>/rollchannel</code>.</p>
+  <p><a class="btn gold" href="${DISCORD_BOT}" target="_blank" rel="noopener noreferrer">Add the bot to your server</a></p>
+  <ol class="steps">
+   <li><div>Type <code>/link</code> in your Discord server. The bot replies only to you with a link code.</div></li>
+   <li><div>In the app, open your character, click <b>Discord</b>, paste the code and click <b>Link</b>.</div></li>
+   <li><div>Roll. Rolls show up in the roll channel under your character's name.</div></li>
+  </ol>
+  <ul style="margin-top:14px">
+   <li><b>Initiative:</b> the DM types <code>/init start</code>. Initiative rolled in the app goes straight into the tracker, and <b>Next turn</b> pings whoever's up.</li>
+   <li><b>Other commands:</b> <code>/party</code> shows everyone's HP, AC and conditions, and <code>/roll 2d6+3</code> rolls any dice.</li>
+   <li>Keep your link code to yourself. <code>/unlink</code> cancels it.</li>
+  </ul>`},
+ {id:"foundry",t:"Foundry VTT",h:`
+  <p>Needs Foundry 13 or newer with the D&amp;D 5e system, or Foundry 14 with the Vagabond system for Vagabond heroes.</p>
+  <ol class="steps">
+   <li><div>Unzip the Foundry module download and copy <code>dnd-char-builder-import</code> (D&amp;D) or <code>saddlebag-vagabond-import</code> (Vagabond) into Foundry's <code>Data/modules</code> folder.</div></li>
+   <li><div>In your world, open <b>Game Settings › Manage Modules</b>, tick the module and save.</div></li>
+   <li><div>In the app, open the character's <b>Sheet</b> and click <b>Export for Foundry</b>.</div></li>
+   <li><div>In Foundry's <b>Actors</b> tab, click <b>Import from DND Char Builder</b> (or <b>Import from Saddlebag</b>) and pick the file.</div></li>
+  </ol>
+  <p class="note" style="margin-top:16px">Levelled up? Export and import again. Foundry updates the actor you already have and keeps its token and current hit points.</p>`},
+ {id:"vtt",t:"Roll20 and Owlbear Rodeo",h:`
+  <p>Install the browser extension in Chrome or Edge (steps are in its zip), then switch on sending rolls in the app's dice panel.</p>
+  <ul>
+   <li><b>Roll20 and Foundry:</b> the same dice roll in your game's chat. For Foundry, click <b>Connect this tab</b> in the extension.</li>
+   <li><b>Owlbear Rodeo:</b> add the extension from <code>http://127.0.0.1:5173/obr/manifest.json</code> while the app is running.</li>
+  </ul>`},
+ {id:"phone",t:"Phones at the table",h:`
+  <ol class="steps">
+   <li><div>In <b>Settings</b>, tick <b>Let my phone connect over Wi-Fi</b>. Allow Python on private networks if Windows asks.</div></li>
+   <li><div>Scan the QR code with your phone's camera. Each character's <b>Phone</b> button opens that character straight on Play.</div></li>
+   <li><div>Changes on the phone show up on the computer within a few seconds, and the other way round.</div></li>
+  </ol>
+  <p class="note" style="margin-top:16px">No Wi-Fi at the table? The <b>Phone</b> button also saves an offline copy that works on Android phones and tablets. iPhones and iPads can't run it, so use the Wi-Fi link there.</p>`},
+ {id:"vagabond",t:"Vagabond heroes",h:`
+  <p>Use the <b>D&amp;D 5e | Vagabond</b> switch at the top of the app. Each game keeps its own characters.</p>
+  <ul>
+   <li>Build: Ancestry, Class, Stats, Perks with prerequisites checked, Spells, Formulae, gear and Inventory Slots.</li>
+   <li>Play: Checks and Saves, Spells with their Mana cost, exploding damage dice, HP, Mana, Luck, Fatigue and Statuses.</li>
+   <li>Downtime: Craft, Forage, Hunt, Study and New day, plus the Alchemist's Catalyze and Prima Materia.</li>
+  </ul>`}
+];
+
+const SOURCES = [
+ ["D&D 5e rules (2014)","Spells, classes, species, feats and items are looked up from dnd5e.wikidot.com the first time you need them, then kept on your computer."],
+ ["D&D 2024 rules","Classes, species, backgrounds, feats, spells and magic items for the 2024 Player's Handbook, official books only, from the 2024 rules wiki."],
+ ["Creatures","334 creatures from the free SRD rules come with the app, for familiars, companions, summons and Wild Shape."],
+ ["Your books","Add PDFs you own. Saddlebag reads them and adds their options to the builder, and the Library searches their text."],
+ ["Homebrew","Make your own spells that roll their own dice, your own items and your own creatures, and rename any spell to fit a character."],
+ ["Vagabond","The Vagabond RPG's ancestries, classes, perks, spells and gear are built in."]
+];
+
+/* Newest first. Each release: name, version ID, date, headline, notes. */
+const UPDATES = [
+ {name:"Dec 11 update",v:"2026.12.11.1",d:"2026-12-11",t:"D&D 2024 rules (\"5.5e\")",n:[
+  "Build characters with the 2024 rules: pick \"2024 rules\" on the Basics step. 2014 characters are unchanged and the two never mix.",
+  "Your background gives your ability increases and an origin feat. Weapon Mastery shows on your attacks. Fighting Style feats, Divine and Primal Order, Eldritch Invocations, Metamagic, Battle Master maneuvers and lineage spells all work.",
+  "The Play tab follows the 2024 rules: Exhaustion is -2 on d20 tests, Wild Shape keeps your hit points and gives temporary ones, and a Beast Master gets a Primal Companion.",
+  "Level up, the Level plan, Start from an idea, the sheet PDF, Export for Foundry (module 1.3.2), the phone and Discord all work for 2024 characters.",
+  "Your PDFs has a Rules column so each book goes with the right edition."]},
+ {name:"Dec 7 update 2",v:"2026.12.7.2",d:"2026-12-07",t:"Vagabond perks, class features, Downtime and crafting",n:[
+  "Every Vagabond perk now applies, and each perk says what the app does with it.",
+  "Class features work in play, from Gunslinger Deadeye to Alchemist throws, in a new Class and Perk actions panel.",
+  "Block and Dodge buttons, healing Spell rolls, potions you can drink, and perks that turn a failed Check into a pass.",
+  "New Downtime on the Play tab: Craft, Forage, Hunt, Study and New day.",
+  "New Level up button for Vagabond heroes, and an option to stop tracking XP.",
+  "The download files are now named \"Saddlebag\"."]},
+ {name:"Nov 23 update 2",v:"2026.11.23.2",d:"2026-11-23",t:"Feat list fix",n:["Fixed feats with prerequisites you don't meet going missing from the list."]},
+ {name:"Nov 23 update",v:"2026.11.23.1",d:"2026-11-23",t:"Blood Hunter fixes",n:["Fixed Blood Hunter blood curses, mutagen totals, class and feat options, and proficiencies.","Fixed a case where martial weapon proficiency was missing."]},
+ {name:"Nov 20 update 3",v:"",d:"2026-11-20",t:"Fixes",n:["The subclass formula a level 3 Necromancer gets now shows up.","The Variable trait for a custom species works."]},
+ {name:"Nov 20 update",v:"",d:"2026-11-20",t:"Copy a character, and fixes",n:["New copy button for characters.","Long damage rolls wrap so they no longer cover the save DC.","The Dueling fighting style works."]},
+ {name:"Nov 18 update 3",v:"2026.11.18.3",d:"2026-11-18",t:"Charge counters",n:["Crown of Stars gets a counter for its charges."]},
+ {name:"Nov 17 update 4",v:"2026.11.17.4",d:"2026-11-17",t:"Bardic Inspiration on the Play tab",n:["Bardic Inspiration sits next to Bless and Guidance in the dice panel."]},
+ {name:"Nov 17 update 2",v:"2026.11.17.2",d:"2026-11-17",t:"Species cantrips",n:["Cantrips that come from your species are now recognised."]},
+ {name:"Nov 16 update",v:"2026.11.16.1",d:"2026-11-16",t:"Fixes",n:["Witherbloom Initiate gives its spells.","The Rune Carver background works."]}
+];
+
+const FAQ = [
+ ["Windows says \"Windows protected your PC\"","Click <b>More info</b>, then <b>Run anyway</b>. Windows shows this for new apps it doesn't know yet."],
+ ["Mac says the app can't be opened or verified","Open <b>System Settings › Privacy &amp; Security</b>, click <b>Open Anyway</b>, then open Saddlebag again."],
+ ["Linux says \"Permission denied\"","Open a terminal in the Saddlebag folder and type <code>chmod +x \"Start Saddlebag.sh\"</code>, then try again. Some unzip tools drop the permission to run."],
+ ["I closed the browser tab","On Windows, click the tray icon by the clock. On Mac or Linux, start Saddlebag again: it opens the app that's already running. You can also open <code>http://127.0.0.1:5173</code> in your browser."],
+ ["My phone says the site can't be reached","<ul><li>Use the address under the QR code. It ends in <code>:5174</code>, not 127.0.0.1.</li><li>In Settings, open <b>Phone says the site can't be reached?</b> and click <b>Check this PC</b>. It finds the usual Windows Firewall blocks and can fix them.</li><li>Pick the address named Wi-Fi or Ethernet if your PC has a VPN or virtual machines.</li><li>On an iPhone with Chrome, turn on Local Network for Chrome, or use Safari.</li></ul>"],
+ ["How do I back up my characters?","The app saves a copy of every character once a day and keeps the last 14. Before you update or move to another computer, click <b>Back up all characters</b> on the Characters page and keep that file somewhere safe. <b>Import JSON</b> brings it back."],
+ ["What goes online, and what stays on my computer?","<ul><li><b>On your computer:</b> your characters, your PDFs, reading PDFs without AI, and dice rolls.</li><li><b>Rules lookups:</b> fetched from the wiki the first time, then kept on your computer.</li><li><b>Discord:</b> only if you link a sheet: your rolls, your character's name and its status card.</li><li><b>AI help:</b> only with your own key, and only the pages or picture you choose.</li><li><b>Update check:</b> the app looks at the public downloads folder a few times a day. You can turn it off in Settings.</li></ul>"],
+ ["Do I need an account or an AI key?","No. Nothing needs an account. Without an AI key, the AI features give you a prompt to paste into any AI chat."],
+ ["Which version do I have?","Open the app's <b>Settings</b> or click <b>Report</b>. The version ID looks like 2026.12.11.1, and the <a href=\"#updates\">Updates</a> page lists them all."]
+];
+
+const $ = s => document.querySelector(s);
+const fmt = d => { const [y,m,dd] = d.split("-").map(Number); return new Date(y,m-1,dd).toLocaleDateString([], {year:"numeric",month:"short",day:"numeric"}); };
+const os = (() => { const u = navigator.userAgent; return /Windows/i.test(u) ? "windows" : /Mac/i.test(u) && !/iPhone|iPad/i.test(u) ? "mac" : /Linux/i.test(u) && !/Android/i.test(u) ? "linux" : ""; })();
+const verLine = `Current version: <b>${LATEST.name}</b> · version ID ${LATEST.version} · ${fmt(LATEST.date)}`;
+
+$("#nav").innerHTML = PAGES.map(([id,label]) => `<a href="#${id}" data-p="${id}">${label}</a>`).join("");
+$("#features").innerHTML = FEATURES.map(([h,p]) => `<div class="feat"><h3>${h}</h3><p>${p}</p></div>`).join("");
+$("#sources").innerHTML = SOURCES.map(([h,p]) => `<div class="feat"><h3>${h}</h3><p>${p}</p></div>`).join("");
+$("#hero-ver").innerHTML = verLine;
+$("#get-ver").innerHTML = verLine;
+if (os) $("#hero-dl").textContent = "Download for " + PLATFORMS.find(p => p.os === os).name;
+
+$("#platforms").innerHTML = PLATFORMS.map(p => `<div class="card${p.os === os ? " os-pick" : ""}">
+  <h3>${p.name}${p.os === os ? '<span class="tag">Your computer</span>' : ""}</h3><p class="muted">${p.req}</p>
+  <div class="dl-row"><a class="btn gold" href="${LATEST[p.os]}" target="_blank" rel="noopener noreferrer">Download for ${p.name}</a></div>
+  <ol class="steps">${p.steps.map(s => `<li><div>${s}</div></li>`).join("")}</ol></div>`).join("");
+document.querySelectorAll("[data-dl]").forEach(a => a.href = LATEST[a.dataset.dl] || DRIVE);
+
+$("#toc").innerHTML = GUIDES.map(g => `<a href="#guides-${g.id}">${g.t}</a>`).join("");
+$("#guide-body").innerHTML = GUIDES.map(g => `<article class="guide" id="guides-${g.id}"><h2>${g.t}</h2>${g.h}</article>`).join("");
+
+const updRow = (u,i) => `<article class="upd${i === 0 ? " latest" : ""}"><div><time datetime="${u.d}">${fmt(u.d)}</time><span class="vid">${u.name}${u.v ? " · " + u.v : ""}</span></div>
+  <div><h3>${u.t.replace(/&/g,"&amp;")}${i === 0 ? '<span class="pill">Latest</span>' : ""}</h3><ul>${u.n.map(x => `<li>${x.replace(/&/g,"&amp;")}</li>`).join("")}</ul></div></article>`;
+$("#update-list").innerHTML = UPDATES.map(updRow).join("");
+$("#home-latest").innerHTML = updRow(UPDATES[0],0);
+
+$("#faq").innerHTML = FAQ.map(([q,a]) => `<details><summary>${q}</summary><div>${a}</div></details>`).join("");
+
+const show = () => {
+  const h = location.hash.slice(1);
+  const page = PAGES.some(p => p[0] === h) ? h : h.startsWith("guides-") ? "guides" : "home";
+  document.querySelectorAll(".view").forEach(v => v.hidden = v.dataset.view !== page);
+  document.querySelectorAll("#nav a").forEach(a => a.dataset.p === page ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+  document.title = page === "home" ? "Saddlebag" : PAGES.find(p => p[0] === page)[1] + " · Saddlebag";
+  if (h.startsWith("guides-")) { const el = document.getElementById(h); if (el) { el.scrollIntoView(); return; } }
+  window.scrollTo(0,0);
+};
+addEventListener("hashchange", show);
+show();
+}
+</script>
+</body>
+</html>
