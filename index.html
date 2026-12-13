@@ -301,12 +301,12 @@ const DISCORD_BOT = "https://discord.com/oauth2/authorize?client_id=156214120509
 
 /* The newest release's files. On a new release, change this block and add the notes to UPDATES. */
 const LATEST = {
-  name: "Dec 11 update", version: "2026.12.11.1", date: "2026-12-11",
-  windows: "https://drive.google.com/file/d/1K2DPX0jBHjXumy2ljXpf8yWpXogyoqbk/view?usp=drivesdk",
-  mac: "https://drive.google.com/file/d/1UMwkdXaJhJrLAuv21DRXBj1oOMjmYIuq/view?usp=drivesdk",
-  linux: "https://drive.google.com/file/d/1XAaNlNgWhsz-AE54M1eSV0GzJRk8XiTd/view?usp=drivesdk",
-  ext: "https://drive.google.com/file/d/1BLvoO7MDBvflL1hEbmGpKpZEy3E7jM7G/view?usp=drivesdk",
-  foundry: "https://drive.google.com/file/d/1aKSS1-EiWmgo83uvSxZUK8Nghv8nEoCL/view?usp=drivesdk"
+  name: "Dec 12 update", version: "2026.12.12.1", date: "2026-12-12",
+  windows: "https://drive.google.com/file/d/1gHE_bK-tDlas8jjvc3KlbrPBo2CdhxTe/view?usp=drivesdk",
+  mac: "https://drive.google.com/file/d/1OyHDOrfUUG67e_nCiAmeuRT-q-KHO6Ql/view?usp=drivesdk",
+  linux: "https://drive.google.com/file/d/1f7dYT0wPkFYop8W0sAeZmqPdIMZbFYEl/view?usp=drivesdk",
+  ext: "https://drive.google.com/file/d/1S5fA5y8niLBbJMx7XN9JizKV_v98Olxg/view?usp=drivesdk",
+  foundry: "https://drive.google.com/file/d/14RpVm3SxQmP0gWYQ9tCqoJMkqEe2pQ6M/view?usp=drivesdk"
 };
 
 const PAGES = [["home","Home"],["get","Download"],["guides","Guides"],["content","Content"],["updates","Updates"],["help","Help"]];
@@ -323,7 +323,7 @@ const FEATURES = [
  ["Foundry, Roll20 and Owlbear","Export characters to Foundry VTT, or send the app's rolls into Roll20, Foundry or Owlbear Rodeo with the browser extension."],
  ["Phones at the table","Open your sheet on a phone over Wi-Fi with a QR code, or take an offline copy on Android."],
  ["Notes and printable sheets","Session notes, people, places and loot for each character. Export a clean PDF sheet or fill in an official one."],
- ["Vagabond heroes","Switch to the Vagabond RPG at the top of the app: Ancestry, Class, Perks, Spells, Mana, Luck, Downtime and crafting."]
+ ["Vagabond heroes","Switch to the Vagabond RPG at the top of the app: Ancestry, Class, Perks, Spells, Mana, Luck, Downtime, crafting and your GM's campaign settings."]
 ];
 
 const PLATFORMS = [
@@ -405,6 +405,7 @@ const GUIDES = [
    <li>Build: Ancestry, Class, Stats, Perks with prerequisites checked, Spells, Formulae, gear and Inventory Slots.</li>
    <li>Play: Checks and Saves, Spells with their Mana cost, exploding damage dice, HP, Mana, Luck, Fatigue and Statuses.</li>
    <li>Downtime: Craft, Forage, Hunt, Study and New day, plus the Alchemist's Catalyze and Prima Materia.</li>
+   <li>Campaign settings: add your GM's setting file in Vagabond's <b>Settings</b>, then pick it on a hero's Hero step. It adds the setting's own step, a Setting tab with its guide, and Sequence paths with Spirituality on the Play tab.</li>
   </ul>`}
 ];
 
@@ -419,6 +420,12 @@ const SOURCES = [
 
 /* Newest first. Each release: name, version ID, date, headline, notes. */
 const UPDATES = [
+ {name:"Dec 12 update",v:"2026.12.12.1",d:"2026-12-12",t:"Vagabond campaign settings",n:[
+  "New for Vagabond: campaign settings. Your GM gives you a setting file; add it once in Vagabond's Settings, then pick it on a hero's Hero step.",
+  "A setting can limit and rename Ancestries, add its own choices for each hero (with d8 rolls, and cards no two heroes can share), and add private questions for the GM. Its guide shows on the hero's new Setting tab.",
+  "Sequence paths: every hero starts with their path's Sequence 9 as a free Perk and clicks Evolve when the GM says so. The app only shows the sequences a hero holds, plus the next one's name.",
+  "Spirituality (Level + Rank) is on the Play tab with a Sequence Check button. Powers that change HP, Luck, Speed, Armor, Trainings or Darksight count on the sheet.",
+  "The path goes to Foundry as a Perk and onto the Hero Record PDF. The D&D side is unchanged."]},
  {name:"Dec 11 update",v:"2026.12.11.1",d:"2026-12-11",t:"D&D 2024 rules (\"5.5e\")",n:[
   "Build characters with the 2024 rules: pick \"2024 rules\" on the Basics step. 2014 characters are unchanged and the two never mix.",
   "Your background gives your ability increases and an origin feat. Weapon Mastery shows on your attacks. Fighting Style feats, Divine and Primal Order, Eldritch Invocations, Metamagic, Battle Master maneuvers and lineage spells all work.",
@@ -451,7 +458,7 @@ const FAQ = [
  ["How do I back up my characters?","The app saves a copy of every character once a day and keeps the last 14. Before you update or move to another computer, click <b>Back up all characters</b> on the Characters page and keep that file somewhere safe. <b>Import JSON</b> brings it back."],
  ["What goes online, and what stays on my computer?","<ul><li><b>On your computer:</b> your characters, your PDFs, reading PDFs without AI, and dice rolls.</li><li><b>Rules lookups:</b> fetched from the wiki the first time, then kept on your computer.</li><li><b>Discord:</b> only if you link a sheet: your rolls, your character's name and its status card.</li><li><b>AI help:</b> only with your own key, and only the pages or picture you choose.</li><li><b>Update check:</b> the app looks at the public downloads folder a few times a day. You can turn it off in Settings.</li></ul>"],
  ["Do I need an account or an AI key?","No. Nothing needs an account. Without an AI key, the AI features give you a prompt to paste into any AI chat."],
- ["Which version do I have?","Open the app's <b>Settings</b> or click <b>Report</b>. The version ID looks like 2026.12.11.1, and the <a href=\"#updates\">Updates</a> page lists them all."]
+ ["Which version do I have?","Open the app's <b>Settings</b> or click <b>Report</b>. The version ID looks like 2026.12.12.1, and the <a href=\"#updates\">Updates</a> page lists them all."]
 ];
 
 const $ = s => document.querySelector(s);
