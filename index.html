@@ -301,12 +301,12 @@ const DISCORD_BOT = "https://discord.com/oauth2/authorize?client_id=156214120509
 
 /* The newest release's files. On a new release, change this block and add the notes to UPDATES. */
 const LATEST = {
-  name: "Dec 12 update", version: "2026.12.12.1", date: "2026-12-12",
-  windows: "https://drive.google.com/file/d/1gHE_bK-tDlas8jjvc3KlbrPBo2CdhxTe/view?usp=drivesdk",
-  mac: "https://drive.google.com/file/d/1OyHDOrfUUG67e_nCiAmeuRT-q-KHO6Ql/view?usp=drivesdk",
-  linux: "https://drive.google.com/file/d/1f7dYT0wPkFYop8W0sAeZmqPdIMZbFYEl/view?usp=drivesdk",
-  ext: "https://drive.google.com/file/d/1S5fA5y8niLBbJMx7XN9JizKV_v98Olxg/view?usp=drivesdk",
-  foundry: "https://drive.google.com/file/d/14RpVm3SxQmP0gWYQ9tCqoJMkqEe2pQ6M/view?usp=drivesdk"
+  name: "Dec 12 update 2", version: "2026.12.12.2", date: "2026-12-12",
+  windows: "https://drive.google.com/file/d/1936u9bEMMRB8Y3ijAK0gHL8T2BriADx-/view?usp=drivesdk",
+  mac: "https://drive.google.com/file/d/14EYVSSLHFnwRQV5vGtfWZWq-H2N4hna8/view?usp=drivesdk",
+  linux: "https://drive.google.com/file/d/1sNUGM-trmhNwAP_jiRkOFI7U11NqfmoY/view?usp=drivesdk",
+  ext: "https://drive.google.com/file/d/1XYQU6LFTpLZOxO9CrZuVwxzFHM2_0EQI/view?usp=drivesdk",
+  foundry: "https://drive.google.com/file/d/1OqHiEVw3HC90Q1bu1dnN1rcPAJso2ceC/view?usp=drivesdk"
 };
 
 const PAGES = [["home","Home"],["get","Download"],["guides","Guides"],["content","Content"],["updates","Updates"],["help","Help"]];
@@ -405,7 +405,7 @@ const GUIDES = [
    <li>Build: Ancestry, Class, Stats, Perks with prerequisites checked, Spells, Formulae, gear and Inventory Slots.</li>
    <li>Play: Checks and Saves, Spells with their Mana cost, exploding damage dice, HP, Mana, Luck, Fatigue and Statuses.</li>
    <li>Downtime: Craft, Forage, Hunt, Study and New day, plus the Alchemist's Catalyze and Prima Materia.</li>
-   <li>Campaign settings: add your GM's setting file in Vagabond's <b>Settings</b>, then pick it on a hero's Hero step. It adds the setting's own step, a Setting tab with its guide, and Sequence paths with Spirituality on the Play tab.</li>
+   <li>Campaign settings: add your GM's setting file in Vagabond's <b>Settings</b>, then pick it on a hero's Hero step. It adds the setting's own step, a Setting tab with its guide, and Sequence paths with Spirituality on the Play tab. When your GM hands you a sealed artifact, add it by its code on that step.</li>
   </ul>`}
 ];
 
@@ -420,6 +420,11 @@ const SOURCES = [
 
 /* Newest first. Each release: name, version ID, date, headline, notes. */
 const UPDATES = [
+ {name:"Dec 12 update 2",v:"2026.12.12.2",d:"2026-12-12",t:"Sealed artifacts for Vagabond settings",n:[
+  "New for Vagabond: a campaign setting can carry sealed artifacts. When your GM gives you one, type its code (like 3-001) on your hero's setting step.",
+  "An artifact shows its grade, path and what it does, and goes under Perks and features, onto the Hero Record PDF and to Foundry as a Perk. Armor bonuses count on the sheet.",
+  "The app never lists artifacts nobody has found, and it tells you if another hero already holds the one you add.",
+  "The app's \"See what's new\" link now opens this website. The D&D side is unchanged."]},
  {name:"Dec 12 update",v:"2026.12.12.1",d:"2026-12-12",t:"Vagabond campaign settings",n:[
   "New for Vagabond: campaign settings. Your GM gives you a setting file; add it once in Vagabond's Settings, then pick it on a hero's Hero step.",
   "A setting can limit and rename Ancestries, add its own choices for each hero (with d8 rolls, and cards no two heroes can share), and add private questions for the GM. Its guide shows on the hero's new Setting tab.",
@@ -458,7 +463,7 @@ const FAQ = [
  ["How do I back up my characters?","The app saves a copy of every character once a day and keeps the last 14. Before you update or move to another computer, click <b>Back up all characters</b> on the Characters page and keep that file somewhere safe. <b>Import JSON</b> brings it back."],
  ["What goes online, and what stays on my computer?","<ul><li><b>On your computer:</b> your characters, your PDFs, reading PDFs without AI, and dice rolls.</li><li><b>Rules lookups:</b> fetched from the wiki the first time, then kept on your computer.</li><li><b>Discord:</b> only if you link a sheet: your rolls, your character's name and its status card.</li><li><b>AI help:</b> only with your own key, and only the pages or picture you choose.</li><li><b>Update check:</b> the app looks at the public downloads folder a few times a day. You can turn it off in Settings.</li></ul>"],
  ["Do I need an account or an AI key?","No. Nothing needs an account. Without an AI key, the AI features give you a prompt to paste into any AI chat."],
- ["Which version do I have?","Open the app's <b>Settings</b> or click <b>Report</b>. The version ID looks like 2026.12.12.1, and the <a href=\"#updates\">Updates</a> page lists them all."]
+ ["Which version do I have?","Open the app's <b>Settings</b> or click <b>Report</b>. The version ID looks like 2026.12.12.2, and the <a href=\"#updates\">Updates</a> page lists them all."]
 ];
 
 const $ = s => document.querySelector(s);
